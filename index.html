@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cheff Uzi</title>
+
+<!-- Importa o CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TÍTULO DO SITE -->
+<h1>Cheff Uzi</h1>
+
+<!-- CARDÁPIO -->
+<div class="cardapio">
+
+    <h2>Cardapio</h2>
+
+    <!-- ITEM 1 -->
+    <div class="item">
+        <!-- Imagem via link -->
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300">
+
+        <!-- Informações -->
+        <div class="info">
+            <p>Hamburguer</p>
+            <span>25</span>
+        </div>
+
+        <!-- Botão de adicionar -->
+        <button onclick="addItem('Hamburguer',25)">+</button>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1601924582975-7e3c4b6b8a1a?w=300">
+
+        <div class="info">
+            <p>Pizza</p>
+            <span>40</span>
+        </div>
+
+        <button onclick="addItem('Pizza',40)">+</button>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=300">
+
+        <div class="info">
+            <p>Batata</p>
+            <span>15</span>
+        </div>
+
+        <button onclick="addItem('Batata',15)">+</button>
+    </div>
+
+</div>
+
+<!-- CARRINHO -->
+<div class="carrinho">
+
+    <h2>Carrinho</h2>
+
+    <!-- Lista onde os itens vão aparecer -->
+    <ul id="lista"></ul>
+
+    <!-- Total -->
+    <p>Total: R$ <span id="total">0</span></p>
+
+    <!-- Botão para ir para próxima página -->
+    <a href="pedido.html">
+        <button class="btn">Finalizar Pedido</button>
+    </a>
+
+</div>
+
+<script>
+
+/* Array que guarda os itens */
+let carrinho = [];
+
+/* Variável do total */
+let total = 0;
+
+/* Função para adicionar item */
+function addItem(nome, preco){
+
+    // Adiciona no carrinho
+    carrinho.push({nome, preco});
+
+    // Soma no total
+    total += preco;
+
+    // Atualiza tela
+    atualizar();
+
+    // Salva no navegador
+    salvar();
+}
+
+/* Atualiza o carrinho na tela */
+function atualizar(){
+
+    let lista = document.getElementById("lista");
+
+    // Limpa antes de redesenhar
+    lista.innerHTML = "";
+
+    // Percorre os itens
+    carrinho.forEach(item => {
+
+        let li = document.createElement("li");
+
+        li.innerText = item.nome + " - R$ " + item.preco;
+
+        lista.appendChild(li);
+    });
+
+    // Atualiza total
+    document.getElementById("total").innerText = total;
+}
+
+/* Salva no localStorage (memória do navegador) */
+function salvar(){
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    localStorage.setItem("total", total);
+}
+
+</script>
+
+</body>
+</html>

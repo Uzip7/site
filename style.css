@@ -1,0 +1,62 @@
+/* ESTILO GERAL DO SITE */
+body{
+    margin:0;
+    background:#0a0a0a;
+    color:white;
+    font-family:Arial;
+}
+
+/* TÍTULO */
+h1{
+    text-align:center;
+    color:red;
+
+    /* efeito brilho */
+    text-shadow:0 0 10px red;
+}
+
+/* CARDÁPIO E CARRINHO */
+.cardapio, .carrinho{
+    width:90%;
+    max-width:600px;
+    margin:20px auto;
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* CADA ITEM */
+.item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+/* IMAGENS */
+.item img{
+    width:60px;
+    height:60px;
+    border-radius:10px;
+}
+
+/* BOTÃO + */
+.item button{
+    margin-left:auto;
+    background:red;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+/* BOTÃO FINALIZAR */
+.btn{
+    width:100%;
+    padding:10px;
+    background:red;
+    border:none;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
